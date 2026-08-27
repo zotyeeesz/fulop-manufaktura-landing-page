@@ -19,6 +19,16 @@ const navigation = siteConfig.navigation.map((item) => ({
   href: toHomeHref(item.href),
 }));
 
+const header = {
+  ...siteConfig.header,
+  cta: siteConfig.header.cta
+    ? {
+        ...siteConfig.header.cta,
+        href: toHomeHref(siteConfig.header.cta.href),
+      }
+    : undefined,
+};
+
 const footer = {
   ...siteConfig.footer,
   links: siteConfig.footer.links.map((item) => ({
@@ -36,7 +46,7 @@ const footer = {
     type: "article",
   }}
 >
-  <Header brand={siteConfig.brand} header={siteConfig.header} navigation={navigation} />
+  <Header brand={siteConfig.brand} header={header} navigation={navigation} />
   <main id="main-content">
     <section class="legal-document">
       <div class="legal-document__inner">

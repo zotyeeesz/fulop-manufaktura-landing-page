@@ -3,7 +3,7 @@ import "../styles/global.css";
 import type { SeoConfig, SiteConfig } from "../types/site";
 
 interface Props {
-  site: Pick<SiteConfig, "assets" | "brand" | "lang" | "seo" | "theme">;
+  site: Pick<SiteConfig, "assets" | "brand" | "lang" | "schema" | "seo" | "theme">;
   seo?: Partial<SeoConfig>;
 }
 
@@ -27,9 +27,14 @@ const absoluteUrl = (url?: string) => {
 };
 
 const canonicalUrl =
-  pageSeo.canonical ??
-  (pageSeo.siteUrl ? new URL(Astro.url.pathname, pageSeo.siteUrl).toString() : undefined);
+  seo?.canonical ??
+  (Astro.url.pathname === "/" && site.seo.canonical
+    ? site.seo.canonical
+    : pageSeo.siteUrl
+      ? new URL(Astro.url.pathname, pageSeo.siteUrl).toString()
+      : undefined);
 const ogImage = absoluteUrl(pageSeo.image);
+const structuredData = site.schema ? JSON.stringify(site.schema).replace(/</g, "\\u003c") : undefined;
 ---
 
 <!doctype html>
@@ -53,6 +58,11 @@ const ogImage = absoluteUrl(pageSeo.image);
     <meta name="twitter:title" content={pageSeo.title} />
     <meta name="twitter:description" content={pageSeo.description} />
     {ogImage && <meta name="twitter:image" content={ogImage} />}
+    {
+      structuredData && (
+        <script type="application/ld+json" set:html={structuredData} />
+      )
+    }
     {
       site.assets.preloadImages?.map((image) => (
         <link rel="preload" as="image" href={image} />

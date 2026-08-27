@@ -1,0 +1,122 @@
+---
+import type { AboutConfig } from "../types/site";
+
+interface Props {
+  about: AboutConfig;
+}
+
+const { about } = Astro.props;
+---
+
+<section class="about section" id="about" aria-labelledby="about-title">
+  <div class="section__inner about__grid">
+    <div class="about__content">
+      <p class="section__eyebrow">{about.eyebrow}</p>
+      <h2 class="section__title" id="about-title">{about.title}</h2>
+      {about.lead && <p class="section__lead">{about.lead}</p>}
+      {about.body.map((paragraph) => <p>{paragraph}</p>)}
+
+      <ul class="about__highlights" aria-label="Kiemelt háttér">
+        {about.highlights.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    {
+      about.image && (
+        <figure class="about__media">
+          <img
+            src={about.image.src}
+            alt={about.image.alt}
+            width={about.image.width}
+            height={about.image.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  .about :global(.section__eyebrow) {
+    color: var(--color-dark-section-eyebrow);
+  }
+
+  .about :global(.section__lead),
+  .about__content p:not(.section__eyebrow) {
+    color: var(--color-dark-section-text);
+  }
+
+  .about__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(20rem, 0.78fr);
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about__content > p:not(.section__eyebrow):not(.section__lead) {
+    margin: 1.1rem 0 0;
+    font-size: 1.04rem;
+  }
+
+  .about__highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .about__highlights li {
+    border: 1px solid var(--color-dark-section-line);
+    border-radius: 6px;
+    background: var(--color-dark-section-surface);
+    color: var(--color-white);
+    font-size: 0.88rem;
+    font-weight: 720;
+    padding: 0.48rem 0.62rem;
+  }
+
+  .about__media {
+    position: relative;
+    margin: 0;
+  }
+
+  .about__media::before {
+    position: absolute;
+    inset: 1.2rem -1.2rem -1.2rem 1.2rem;
+    z-index: 0;
+    border: 1px solid var(--color-dark-section-line-strong);
+    border-radius: var(--radius);
+    content: "";
+  }
+
+  .about__media img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    object-fit: cover;
+  }
+
+  @media (max-width: 860px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .about__media::before {
+      display: none;
+    }
+  }
+</style>

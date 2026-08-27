@@ -1,0 +1,97 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../config/site";
+
+const toHomeHref = (href: string) => (href.startsWith("#") ? `/${href}` : href);
+
+const navigation = siteConfig.navigation.map((item) => ({
+  ...item,
+  href: toHomeHref(item.href),
+}));
+
+const header = {
+  ...siteConfig.header,
+  cta: siteConfig.header.cta
+    ? {
+        ...siteConfig.header.cta,
+        href: toHomeHref(siteConfig.header.cta.href),
+      }
+    : undefined,
+};
+
+const footer = {
+  ...siteConfig.footer,
+  links: siteConfig.footer.links.map((item) => ({
+    ...item,
+    href: toHomeHref(item.href),
+  })),
+};
+---
+
+<BaseLayout
+  site={siteConfig}
+  seo={{
+    title: `Oldal nem található | ${siteConfig.brand.name}`,
+    description: "A keresett oldal nem található a Fülöp Manufaktúra weboldalán.",
+    noindex: true,
+  }}
+>
+  <Header brand={siteConfig.brand} header={header} navigation={navigation} />
+  <main id="main-content">
+    <section class="not-found">
+      <div class="not-found__inner">
+        <p class="section__eyebrow">404</p>
+        <h1>Oldal nem található</h1>
+        <p>A keresett oldal nem érhető el. A főoldalon megtalálhatók a háromkerekűek, a galéria és a kapcsolatfelvételi adatok.</p>
+        <a class="button button--primary" href="/">Vissza a főoldalra</a>
+      </div>
+    </section>
+  </main>
+  <Footer brand={siteConfig.brand} footer={footer} />
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    min-height: 68svh;
+    place-items: center;
+    background:
+      linear-gradient(180deg, var(--color-legal-accent-bg), transparent 18rem),
+      var(--color-surface);
+    padding: 5.5rem 1.25rem;
+  }
+
+  .not-found__inner {
+    width: min(100%, 720px);
+  }
+
+  .not-found h1 {
+    margin: 0;
+    font-size: 3.2rem;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+
+  .not-found p:not(.section__eyebrow) {
+    max-width: 620px;
+    margin: 1.1rem 0 0;
+    color: var(--color-muted);
+    font-size: 1.08rem;
+  }
+
+  .not-found .button {
+    margin-top: 1.8rem;
+  }
+
+  @media (max-width: 620px) {
+    .not-found {
+      padding: 4rem 1rem;
+    }
+
+    .not-found h1 {
+      font-size: 2.4rem;
+    }
+  }
+</style>

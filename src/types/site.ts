@@ -62,7 +62,7 @@ export interface HeroConfig {
   eyebrow: string;
   title: string;
   lead: string;
-  image: ImageAsset;
+  image?: ImageAsset;
   primaryAction: ActionLink;
   secondaryAction?: ActionLink;
   stats?: HeroStat[];
@@ -74,13 +74,61 @@ export interface SectionIntro {
   lead?: string;
 }
 
-export interface ServiceItem {
+export interface BenefitItem {
+  title: string;
+  text: string;
+  icon: string;
+}
+
+export interface ProductItem {
+  title: string;
+  text: string;
+  image: ImageAsset;
+  bullets?: string[];
+  usageExamples?: string[];
+  action: ActionLink;
+}
+
+export interface MetalworkConfig {
+  title: string;
+  text: string;
+  itemTitle: string;
+  itemText: string;
+  image?: ImageAsset;
+  action?: ActionLink;
+}
+
+export interface ProductsConfig {
+  intro: SectionIntro;
+  items: ProductItem[];
+  metalwork?: MetalworkConfig;
+}
+
+export interface AboutConfig extends SectionIntro {
+  body: string[];
+  highlights: string[];
+  image?: ImageAsset;
+}
+
+export interface ProcessStep {
   title: string;
   text: string;
 }
 
-export interface AboutConfig extends SectionIntro {
-  steps: string[];
+export interface ProcessConfig {
+  intro: SectionIntro;
+  steps: ProcessStep[];
+}
+
+export interface GalleryItem {
+  title: string;
+  category: string;
+  image: ImageAsset;
+}
+
+export interface GalleryConfig {
+  intro: SectionIntro;
+  items: GalleryItem[];
 }
 
 export interface TrustItem {
@@ -89,9 +137,18 @@ export interface TrustItem {
 }
 
 export interface TrustConfig {
-  eyebrow: string;
-  title: string;
+  intro: SectionIntro;
   items: TrustItem[];
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface FaqConfig {
+  intro: SectionIntro;
+  items: FaqItem[];
 }
 
 export interface CtaConfig {
@@ -102,39 +159,13 @@ export interface CtaConfig {
   secondaryAction?: ActionLink;
 }
 
-export type ContactField =
-  | {
-      id: string;
-      name: string;
-      label: string;
-      type?: "text" | "email" | "tel" | "url";
-      autocomplete?: string;
-      placeholder?: string;
-      required?: boolean;
-    }
-  | {
-      id: string;
-      name: string;
-      label: string;
-      type: "textarea";
-      rows?: number;
-      placeholder?: string;
-      required?: boolean;
-    };
-
-export interface ContactFormConfig {
-  action: string;
-  method: "get" | "post";
-  enctype?: "application/x-www-form-urlencoded" | "multipart/form-data" | "text/plain";
-  submitLabel: string;
-  fields: ContactField[];
-}
-
 export interface ContactConfig extends SectionIntro {
-  email: string;
-  phone?: string;
+  company: string;
+  address: string[];
+  email?: string;
+  phone: string;
   city?: string;
-  form: ContactFormConfig;
+  emailActionLabel?: string;
 }
 
 export interface LegalConfig {
@@ -144,7 +175,7 @@ export interface LegalConfig {
   operatorName: string;
   brandName: string;
   address: string;
-  email: string;
+  email?: string;
   phone?: string;
   taxNumber?: string;
   registrationAuthority?: string;
@@ -157,11 +188,25 @@ export interface LegalConfig {
 }
 
 export interface FooterConfig {
+  description: string;
+  phone: string;
+  email?: string;
+  facebook?: LinkItem;
   copyright?: string;
   links: LinkItem[];
 }
 
-export type LandingSectionId = "hero" | "services" | "aboutTrust" | "cta" | "contact";
+export type LandingSectionId =
+  | "hero"
+  | "benefits"
+  | "products"
+  | "about"
+  | "process"
+  | "gallery"
+  | "trust"
+  | "faq"
+  | "cta"
+  | "contact";
 
 export interface LandingSectionConfig {
   id: LandingSectionId;
@@ -182,12 +227,17 @@ export interface SiteConfig {
   navigation: LinkItem[];
   landing: LandingConfig;
   hero: HeroConfig;
-  servicesIntro: SectionIntro;
-  services: ServiceItem[];
+  benefitsIntro: SectionIntro;
+  benefits: BenefitItem[];
+  products: ProductsConfig;
   about: AboutConfig;
+  process: ProcessConfig;
+  gallery: GalleryConfig;
   trust: TrustConfig;
+  faq: FaqConfig;
   cta: CtaConfig;
   contact: ContactConfig;
   legal: LegalConfig;
   footer: FooterConfig;
+  schema?: Record<string, unknown>;
 }

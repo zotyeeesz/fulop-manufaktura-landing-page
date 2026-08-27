@@ -1,0 +1,102 @@
+---
+import type { ProcessConfig } from "../types/site";
+
+interface Props {
+  process: ProcessConfig;
+}
+
+const { process } = Astro.props;
+---
+
+<section class="process section" id="process" aria-labelledby="process-title">
+  <div class="section__inner">
+    <div class="section__header">
+      <p class="section__eyebrow">{process.intro.eyebrow}</p>
+      <h2 class="section__title" id="process-title">{process.intro.title}</h2>
+      {process.intro.lead && <p class="section__lead">{process.intro.lead}</p>}
+    </div>
+
+    <ol class="process__steps">
+      {
+        process.steps.map((step, index) => (
+          <li>
+            <span class="process__index">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process {
+    background: var(--color-bg);
+  }
+
+  .process__steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-line);
+    list-style: none;
+  }
+
+  .process__steps li {
+    position: relative;
+    min-height: 15rem;
+    background: var(--color-surface);
+    padding: 1.35rem;
+  }
+
+  .process__steps li::after {
+    position: absolute;
+    right: 1.1rem;
+    top: 1.55rem;
+    width: 1.4rem;
+    height: 1px;
+    background: var(--color-accent);
+    content: "";
+  }
+
+  .process__index {
+    display: inline-flex;
+    color: var(--color-accent-strong);
+    font-size: 0.82rem;
+    font-weight: 850;
+  }
+
+  .process h3 {
+    margin: 1.35rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.24;
+  }
+
+  .process p {
+    margin: 0.8rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.94rem;
+  }
+
+  @media (max-width: 1100px) {
+    .process__steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .process__steps {
+      grid-template-columns: 1fr;
+    }
+
+    .process__steps li {
+      min-height: auto;
+    }
+  }
+</style>

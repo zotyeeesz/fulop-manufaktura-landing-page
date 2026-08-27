@@ -1,212 +1,87 @@
 ---
 layout: ../layouts/LegalMarkdownLayout.astro
 title: Adatkezelési tájékoztató
-description: A Landora weboldal adatkezelési tájékoztatója.
+description: A Fülöp Manufaktúra weboldal adatkezelési tájékoztatója.
 ---
 
 # Adatkezelési tájékoztató
 
-**Hatályos: 2026. augusztus 15-től**
+**Hatályos: 2026. augusztus 27-től**
 
-Jelen adatkezelési tájékoztató a **landora.hu** weboldalon történő személyesadat-kezelésekre vonatkozik.
+Jelen tájékoztató a **fulopmanufaktura.hu** weboldalon történő személyesadat-kezeléseket foglalja össze.
 
 ## 1. Az adatkezelő
 
-**Adatkezelő:** Fülöp Zoltán egyéni vállalkozó
-**Weboldal / márkanév:** Landora
-**Székhely:** [PONTOS CÍM KITÖLTENDŐ], Dunakiliti
-**Adószám:** 123456789
-**E-mail:** [zoltan.fulop21@gmail.com](mailto:zoltan.fulop21@gmail.com)
-**Telefonszám:** +36 20 500 1702
-**Weboldal:** landora.hu
+**Adatkezelő:** Fülöp Manufaktúra  
+**Cím:** Kökényesi utca 17., 9225 Dunakiliti, Győr-Moson-Sopron vármegye, Magyarország  
+**E-mail:** [zoltan.fulop21@gmail.com](mailto:zoltan.fulop21@gmail.com)  
+**Telefon:** [+36 20 477 3152](tel:+36204773152)  
+**Weboldal:** [fulopmanufaktura.hu](https://fulopmanufaktura.hu/)
 
-Az adatkezelő adatvédelmi tisztviselő kijelölésére nem köteles, adatvédelmi tisztviselővel nem rendelkezik.
+A pontos vállalkozási és nyilvántartási adatokat az éles publikálás előtt az impresszum alapján szükséges véglegesíteni.
 
-## 2. A tájékoztató célja
+## 2. Kapcsolatfelvétel és ajánlatkérés
 
-Az adatkezelő elkötelezett a weboldal látogatói és az érdeklődők személyes adatainak védelme mellett.
+A weboldal nem használ működő online ajánlatkérő űrlapot. A látogatók e-mailben vagy telefonon tudnak kapcsolatba lépni.
 
-A személyes adatok kezelése során különösen az Európai Parlament és a Tanács (EU) 2016/679 rendeletének („GDPR”) rendelkezései irányadók.
-
-## 3. Ajánlatkérés és kapcsolatfelvétel
-
-A weboldalon keresztül a látogatók landing page készítésével és kapcsolódó szolgáltatásokkal kapcsolatban ajánlatot kérhetnek, illetve kapcsolatba léphetnek az adatkezelővel.
-
-### Kezelt személyes adatok
-
-Az ajánlatkérő űrlapon az alábbi adatok kezelhetők:
+Kapcsolatfelvétel során az alábbi adatok kezelhetők:
 
 * név,
 * e-mail-cím,
 * telefonszám,
-* cégnév,
-* az üzenet tartalma,
-* [A HATODIK ŰRLAPMEZŐ PONTOS MEGNEVEZÉSE].
+* az üzenetben megadott információk,
+* a kért háromkerekű vagy egyedi műszaki megoldás leírása.
 
-Az üzenet szabad szöveges mezőjében kérjük, lehetőség szerint ne adjon meg az ajánlatkéréshez nem szükséges különleges vagy érzékeny személyes adatokat.
+Az adatkezelés célja az érdeklődés megválaszolása, az igények egyeztetése, ajánlat előkészítése és szükség esetén a szerződéskötést megelőző lépések megtétele.
 
-### Az adatkezelés célja
+## 3. Jogalap
 
-A személyes adatok kezelésének célja:
+Magánszemély érdeklődő esetén az adatkezelés jogalapja a GDPR 6. cikk (1) bekezdés b) pontja: az érintett kérésére történő, szerződéskötést megelőző lépések megtétele.
 
-* az ajánlatkérés fogadása és megválaszolása,
-* kapcsolatfelvétel az érdeklődővel,
-* a kívánt landing page szolgáltatás és annak részleteinek egyeztetése,
-* szükség esetén a szerződéskötés előkészítése.
+Amennyiben az érdeklődő vállalkozás vagy más szervezet nevében jár el, a kapcsolattartói adatok kezelése az üzleti kommunikációhoz fűződő jogos érdeken alapulhat.
 
-### Az adatkezelés jogalapja
+## 4. Megőrzési idő
 
-Magánszemély érdeklődő esetén az adatkezelés jogalapja a GDPR 6. cikk (1) bekezdés b) pontja: az érintett kérésére a szerződés megkötését megelőző lépések megtétele.
+Az ajánlatkéréshez kapcsolódó adatokat az adatkezelő addig kezeli, amíg az egyeztetéshez, ajánlatadáshoz vagy a kapcsolódó jogi igények kezeléséhez szükséges.
 
-Amennyiben az érdeklődő egy vállalkozás vagy más szervezet nevében jár el, a kapcsolattartó adatainak kezelése az adatkezelőnek és az érintett vállalkozásnak a kapcsolatfelvételhez és üzleti kommunikációhoz fűződő jogos érdekén alapulhat a GDPR 6. cikk (1) bekezdés f) pontja szerint.
+Ha szerződés jön létre, az adatok további kezelése a szerződés teljesítéséhez, valamint a számviteli és egyéb jogszabályi kötelezettségekhez igazodik.
 
-### Az adatok megőrzésének ideje
+## 5. E-mailes kommunikáció
 
-Amennyiben az ajánlatkérésből nem jön létre szerződés, az ajánlatkéréshez kapcsolódó személyes adatokat az adatkezelő az utolsó érdemi kapcsolatfelvételtől számított **legfeljebb 6 hónapig** őrzi meg, majd törli, kivéve, ha az adatok további megőrzését jogi igény érvényesítése vagy más jogszerű cél indokolja.
+Az e-mailes kapcsolatfelvétel a látogató saját e-mail kliensén keresztül történik. Az e-mailek kezelésére a használt e-mail-szolgáltató technikai feltételei is vonatkozhatnak.
 
-Amennyiben az ajánlatkérésből szerződés jön létre, az adatok további kezelése a szerződés teljesítéséhez, valamint az alkalmazandó számviteli és egyéb jogszabályi kötelezettségekhez igazodik.
+## 6. Sütik és követés
 
-### Az adatok megadása
+A weboldal jelenlegi formájában nem tartalmaz Google Analytics, Meta Pixel, Microsoft Clarity vagy más marketing/statisztikai követőkódot.
 
-Az ajánlatkérés teljesítéséhez szükségesként megjelölt adatok megadása nélkül az adatkezelő nem feltétlenül tudja az ajánlatkérést megfelelően megválaszolni vagy a kapcsolatot felvenni.
+Ezért külön cookie banner nem jelenik meg. Ha később nem szükséges sütit vagy követést használó szolgáltatás kerül be, azt csak megfelelő tájékoztatás és hozzájárulás-kezelés mellett szabad aktiválni.
 
-## 4. E-mailes adatkezelés
+## 7. Tárhelyszolgáltatás
 
-A weboldalon keresztül elküldött ajánlatkérés közvetlenül az adatkezelő e-mail-fiókjába érkezik.
+A weboldal működtetése során a tárhelyszolgáltató technikai adatokat kezelhet, például IP-címet, hozzáférési időpontot, böngészőadatokat és szervernaplókat.
 
-**E-mail-szolgáltatás:** Gmail / Google
+**Tárhelyszolgáltató:** kiegészítendő az éles publikálás előtt  
+**Cím:** kiegészítendő  
+**Kapcsolat:** kiegészítendő
 
-A Google szolgáltatásainak használata során az adatok Google infrastruktúráján is kezelésre kerülhetnek. A Google tájékoztatása szerint a szolgáltatások használatával összefüggő adatok, köztük az e-mailek tartalma, technikai és eszközadatok is feldolgozásra kerülhetnek a szolgáltatás működtetése során.
+## 8. Érintetti jogok
 
-A Google tájékoztatása szerint az adatok egyes esetekben az Európai Gazdasági Térségen kívüli szervereken is feldolgozhatók, és a Google az alkalmazandó nemzetközi adattovábbítási mechanizmusokat alkalmazza.
+Az érintett jogosult tájékoztatást kérni a róla kezelt személyes adatokról, kérheti azok helyesbítését, törlését, az adatkezelés korlátozását, illetve tiltakozhat az adatkezelés ellen, ha annak jogszabályi feltételei fennállnak.
 
-## 5. Tárhelyszolgáltatás
+Kérelem az alábbi címen küldhető: [zoltan.fulop21@gmail.com](mailto:zoltan.fulop21@gmail.com)
 
-A weboldal működtetése során a tárhelyszolgáltató technikai adatokat kezelhet, így különösen:
+## 9. Panasz és jogorvoslat
 
-* IP-címet,
-* a hozzáférés időpontját,
-* böngésző- és eszközadatokat,
-* szervernapló-adatokat.
+Az érintett panasszal fordulhat a Nemzeti Adatvédelmi és Információszabadság Hatósághoz.
 
-**Tárhelyszolgáltató:** [KÉSŐBB KITÖLTENDŐ]
-**Székhely:** [KITÖLTENDŐ]
-**Weboldal:** [KITÖLTENDŐ]
-
-A tárhelyszolgáltató kiválasztását követően ezt a részt az oldal élesítése előtt pontosítani kell.
-
-## 6. Sütik és hasonló technológiák
-
-A weboldal a működéshez szükséges technikai megoldásokat, valamint a későbbiekben – az érintett megfelelő hozzájárulása esetén – statisztikai célú technológiákat is használhat.
-
-A nem feltétlenül szükséges statisztikai vagy marketingtechnológiák alkalmazása előtt a látogatónak lehetőséget kell biztosítani azok elfogadására vagy elutasítására.
-
-A weboldalon külön **Süti tájékoztató** és **Süti beállítások** felület lesz elérhető.
-
-## 7. Google Analytics – tervezett szolgáltatás
-
-A Google Analytics használata jelenleg **tervezett**, a szolgáltatás még nincs bekapcsolva.
-
-Amennyiben a Google Analytics aktiválásra kerül, annak célja a weboldal látogatottságának és használatának statisztikai elemzése lesz.
-
-A Google Analytics csak az alkalmazandó adatvédelmi és cookie-követelményeknek megfelelő beállítások mellett kerülhet használatra.
-
-A Google Analytics aktiválása előtt jelen adatkezelési tájékoztatót és a Süti tájékoztatót aktualizálni kell.
-
-## 8. Microsoft Clarity – tervezett szolgáltatás
-
-A Microsoft Clarity használata jelenleg **tervezett**, a szolgáltatás még nincs bekapcsolva.
-
-A Clarity célja a weboldal használatának elemzése, például a kattintások, görgetési viselkedés és a weboldal használhatóságának vizsgálata.
-
-A Microsoft jelenlegi dokumentációja szerint az EGT-ből érkező látogatóknál a Clarity teljes funkcionalitásához érvényes hozzájárulási jelzés szükséges, és Consent Mode használatával a sütik csak megfelelő hozzájárulás után állíthatók be.
-
-A Clarity bekapcsolása előtt jelen tájékoztatót és a Süti tájékoztatót aktualizálni kell.
-
-## 9. Google Maps – tervezett szolgáltatás
-
-A weboldalon a későbbiekben Google Maps térkép jelenhet meg.
-
-A Google Maps jelenleg **tervezett**, nem aktív szolgáltatás.
-
-A Google Maps beágyazása során a Google technikai és használati adatokat, például IP-címet és eszközadatokat is kezelhet. A Google adatvédelmi tájékoztatója a beágyazott Google Maps szolgáltatásokat is a Google harmadik fél weboldalaiba integrált szolgáltatásai között említi.
-
-A Google Maps élesítése előtt a megfelelő hozzájárulási és cookie-beállításokat, valamint jelen tájékoztatót aktualizálni kell.
-
-## 10. Nem alkalmazott adatkezelések
-
-A weboldal jelenlegi tervei szerint:
-
-* nincs hírlevélküldés,
-* nincs Meta Pixel,
-* nincs Google Ads követés,
-* nincs online fizetés,
-* nincs közvetlen online szerződéskötés,
-* nincs automatizált döntéshozatal,
-* nincs profilalkotás,
-* a szolgáltatás nem kifejezetten kiskorúaknak szól.
-
-## 11. Adatokhoz hozzáférő személyek és szolgáltatók
-
-A személyes adatokhoz elsődlegesen az adatkezelő fér hozzá.
-
-A szolgáltatás működéséhez szükséges mértékben az adatokhoz hozzáférhetnek az adatkezelő által igénybe vett technikai szolgáltatók, így különösen:
-
-* Google – e-mail-szolgáltatás,
-* a később kiválasztott tárhelyszolgáltató,
-* a jövőben, külön hozzájárulás alapján használt statisztikai szolgáltatók.
-
-Az adatkezelő személyes adatokat marketingcélból nem értékesít harmadik személy részére.
-
-## 12. Adatbiztonság
-
-Az adatkezelő megfelelő technikai és szervezési intézkedésekkel törekszik arra, hogy a személyes adatokat megvédje különösen a jogosulatlan hozzáféréstől, megváltoztatástól, nyilvánosságra hozataltól, törléstől, sérüléstől vagy megsemmisüléstől.
-
-A weboldal éles üzemeltetése HTTPS-titkosítással történik.
-
-## 13. Az érintett jogai
-
-Az érintett a GDPR alapján különösen jogosult:
-
-* tájékoztatást és hozzáférést kérni a róla kezelt személyes adatokhoz,
-* kérni a pontatlan adatok helyesbítését,
-* a jogszabályi feltételek fennállása esetén kérni személyes adatainak törlését,
-* kérni az adatkezelés korlátozását,
-* meghatározott esetekben élni az adathordozhatósághoz való jogával,
-* jogos érdeken alapuló adatkezelés esetén tiltakozni az adatkezelés ellen,
-* hozzájáruláson alapuló adatkezelés esetén a hozzájárulását bármikor visszavonni.
-
-A hozzájárulás visszavonása nem érinti a visszavonás előtt végzett adatkezelés jogszerűségét.
-
-Az érintetti jogokról a Nemzeti Adatvédelmi és Információszabadság Hatóság is részletes tájékoztatást biztosít.
-
-Az érintett kérelmét az alábbi elérhetőségre küldheti:
-
-**E-mail:** [zoltan.fulop21@gmail.com](mailto:zoltan.fulop21@gmail.com)
-
-## 14. Panasz és jogorvoslat
-
-Amennyiben az érintett úgy véli, hogy személyes adatainak kezelése sérti az alkalmazandó adatvédelmi szabályokat, jogosult panaszt tenni a Nemzeti Adatvédelmi és Információszabadság Hatóságnál.
-
-**Nemzeti Adatvédelmi és Információszabadság Hatóság (NAIH)**
-1055 Budapest, Falk Miksa utca 9–11.
-Levelezési cím: 1363 Budapest, Pf. 9.
-E-mail: [ugyfelszolgalat@naih.hu](mailto:ugyfelszolgalat@naih.hu)
+**Nemzeti Adatvédelmi és Információszabadság Hatóság**  
+1055 Budapest, Falk Miksa utca 9-11.  
+Levelezési cím: 1363 Budapest, Pf. 9.  
+E-mail: [ugyfelszolgalat@naih.hu](mailto:ugyfelszolgalat@naih.hu)  
 Telefon: +36 1 391 1400
 
-A Hatóság aktuális kapcsolattartási adatai a NAIH hivatalos oldalán érhetők el.
+## 10. A tájékoztató módosítása
 
-Az érintett jogosult továbbá bírósághoz fordulni személyes adatainak jogellenes kezelése esetén.
+Az adatkezelő jogosult a tájékoztatót módosítani, különösen akkor, ha megváltozik a weboldal működése, új adatkezelési cél jelenik meg, vagy statisztikai/marketing szolgáltatás kerül aktiválásra.
 
-## 15. A tájékoztató módosítása
-
-Az adatkezelő jogosult jelen adatkezelési tájékoztatót módosítani, különösen akkor, ha:
-
-* megváltozik a weboldal működése,
-* új adatkezelési cél vagy szolgáltató kerül bevezetésre,
-* Google Analytics, Microsoft Clarity vagy Google Maps kerül aktiválásra,
-* megváltoznak az alkalmazandó jogszabályok vagy hatósági követelmények.
-
-A mindenkor hatályos adatkezelési tájékoztató a **landora.hu/adatkezeles** oldalon lesz elérhető.
-
-**Utolsó frissítés: 2026. augusztus 15.**
+**Utolsó frissítés: 2026. augusztus 27.**

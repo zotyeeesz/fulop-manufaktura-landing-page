@@ -6,7 +6,13 @@ interface Props {
 }
 
 const { contact } = Astro.props;
-const phoneHref = contact.phone?.replace(/[^\d+]/g, "");
+const phoneHref = contact.phone.replace(/[^\d+]/g, "");
+const mailSubject = "Ajánlatkérés - Fülöp Manufaktúra";
+const mailBody =
+  "Üdvözlöm!\n\nEgyedi háromkerekűvel vagy műszaki megoldással kapcsolatban szeretnék egyeztetni.\n\nFelhasználási cél:\nSzükséges kialakítás:\nKapcsolattartási adatok:\n\n";
+const mailtoHref = contact.email
+  ? `mailto:${contact.email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`
+  : undefined;
 ---
 
 <section class="contact section" id="contact" aria-labelledby="contact-title">
@@ -15,48 +21,29 @@ const phoneHref = contact.phone?.replace(/[^\d+]/g, "");
       <p class="section__eyebrow">{contact.eyebrow}</p>
       <h2 class="section__title" id="contact-title">{contact.title}</h2>
       {contact.lead && <p class="section__lead">{contact.lead}</p>}
-
-      <div class="contact__details" aria-label="Elérhetőségek">
-        <a href={`mailto:${contact.email}`}>{contact.email}</a>
-        {contact.phone && <a href={`tel:${phoneHref}`}>{contact.phone}</a>}
-        {contact.city && <span>{contact.city}</span>}
-      </div>
     </div>
 
-    <form
-      class="contact__form"
-      action={contact.form.action}
-      method={contact.form.method}
-      enctype={contact.form.enctype}
-    >
-      {
-        contact.form.fields.map((field) => (
-          <div class="field">
-            <label for={field.id}>{field.label}</label>
-            {field.type === "textarea" ? (
-              <textarea
-                id={field.id}
-                name={field.name}
-                rows={field.rows ?? 5}
-                placeholder={field.placeholder}
-                required={field.required}
-              ></textarea>
-            ) : (
-              <input
-                id={field.id}
-                name={field.name}
-                type={field.type ?? "text"}
-                autocomplete={field.autocomplete}
-                placeholder={field.placeholder}
-                required={field.required}
-              />
-            )}
-          </div>
-        ))
-      }
+    <div class="contact__panel">
+      <div class="contact__details" aria-label="Elérhetőségek">
+        <strong>{contact.company}</strong>
+        <address>
+          {contact.address.map((line) => <span>{line}</span>)}
+        </address>
+        <a href={`tel:${phoneHref}`}>{contact.phone}</a>
+        {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
+      </div>
 
-      <button class="button button--primary" type="submit">{contact.form.submitLabel}</button>
-    </form>
+      <div class="contact__actions" aria-label="Kapcsolatfelvétel">
+        <a class="button button--primary" href={`tel:${phoneHref}`}>Telefonhívás</a>
+        {
+          mailtoHref && (
+            <a class="button button--secondary" href={mailtoHref}>
+              {contact.emailActionLabel ?? "E-mail küldése"}
+            </a>
+          )
+        }
+      </div>
+    </div>
   </div>
 </section>
 
@@ -72,71 +59,52 @@ const phoneHref = contact.phone?.replace(/[^\d+]/g, "");
     align-items: start;
   }
 
-  .contact__details {
+  .contact__panel {
     display: grid;
-    gap: 0.65rem;
-    margin-top: 2rem;
+    gap: 1.2rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    padding: 1.35rem;
+    box-shadow: var(--shadow-soft);
   }
 
-  .contact__details a,
-  .contact__details span {
-    width: fit-content;
+  .contact__details {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .contact__details strong {
     color: var(--color-ink);
-    font-weight: 760;
+    font-size: 1.1rem;
+  }
+
+  .contact__details address {
+    display: grid;
+    gap: 0.15rem;
+    color: var(--color-muted);
+    font-style: normal;
   }
 
   .contact__details a {
+    width: fit-content;
     border-bottom: 1px solid var(--color-contact-link-line);
+    color: var(--color-ink);
+    font-weight: 760;
+    overflow-wrap: anywhere;
   }
 
   .contact__details a:hover {
     color: var(--color-accent-strong);
   }
 
-  .contact__form {
+  .contact__actions {
     display: grid;
-    gap: 1rem;
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius);
-    background: var(--color-bg);
-    padding: 1.4rem;
-    box-shadow: var(--shadow-soft);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
   }
 
-  .field {
-    display: grid;
-    gap: 0.42rem;
-  }
-
-  label {
-    color: var(--color-muted);
-    font-size: 0.9rem;
-    font-weight: 760;
-  }
-
-  input,
-  textarea {
-    width: 100%;
-    border: 1px solid var(--color-field-line);
-    border-radius: 6px;
-    background: var(--color-surface);
-    color: var(--color-ink);
-    padding: 0.85rem 0.9rem;
-  }
-
-  textarea {
-    min-height: 10rem;
-    resize: vertical;
-  }
-
-  input:focus,
-  textarea:focus {
-    border-color: var(--color-contact-field-focus);
-    outline: none;
-    box-shadow: var(--shadow-contact-field-focus);
-  }
-
-  .contact__form .button {
+  .contact__actions .button {
     width: 100%;
   }
 
@@ -147,9 +115,13 @@ const phoneHref = contact.phone?.replace(/[^\d+]/g, "");
     }
   }
 
-  @media (max-width: 460px) {
-    .contact__form {
+  @media (max-width: 560px) {
+    .contact__panel {
       padding: 1rem;
+    }
+
+    .contact__actions {
+      grid-template-columns: 1fr;
     }
   }
 </style>

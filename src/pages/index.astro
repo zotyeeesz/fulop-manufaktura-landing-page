@@ -1,11 +1,16 @@
 ---
-import AboutTrust from "../components/AboutTrust.astro";
+import About from "../components/About.astro";
+import Benefits from "../components/Benefits.astro";
 import Contact from "../components/Contact.astro";
 import CTA from "../components/CTA.astro";
+import FAQ from "../components/FAQ.astro";
 import Footer from "../components/Footer.astro";
+import Gallery from "../components/Gallery.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
-import Services from "../components/Services.astro";
+import Process from "../components/Process.astro";
+import Products from "../components/Products.astro";
+import Trust from "../components/Trust.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { siteConfig } from "../config/site";
 
@@ -25,12 +30,32 @@ const visibleSections = siteConfig.landing.sections.filter((section) => section.
           return <Hero hero={siteConfig.hero} />;
         }
 
-        if (section.id === "services") {
-          return <Services intro={siteConfig.servicesIntro} services={siteConfig.services} />;
+        if (section.id === "benefits") {
+          return <Benefits intro={siteConfig.benefitsIntro} benefits={siteConfig.benefits} />;
         }
 
-        if (section.id === "aboutTrust") {
-          return <AboutTrust about={siteConfig.about} trust={siteConfig.trust} />;
+        if (section.id === "products") {
+          return <Products products={siteConfig.products} />;
+        }
+
+        if (section.id === "about") {
+          return <About about={siteConfig.about} />;
+        }
+
+        if (section.id === "process") {
+          return <Process process={siteConfig.process} />;
+        }
+
+        if (section.id === "gallery") {
+          return <Gallery gallery={siteConfig.gallery} />;
+        }
+
+        if (section.id === "trust") {
+          return <Trust trust={siteConfig.trust} />;
+        }
+
+        if (section.id === "faq") {
+          return <FAQ faq={siteConfig.faq} />;
         }
 
         if (section.id === "cta") {

@@ -6,11 +6,32 @@ interface Props {
 }
 
 const { hero } = Astro.props;
+const hasHeroImage = Boolean(hero.image?.src);
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class:list={["hero", { "hero--image": hasHeroImage }]} aria-labelledby="hero-title">
   <div class="hero__visual" aria-hidden="true">
-    <img src={hero.image.src} alt={hero.image.alt} loading="eager" decoding="async" />
+    {
+      hasHeroImage && hero.image ? (
+        <img
+          src={hero.image.src}
+          alt={hero.image.alt}
+          width={hero.image.width}
+          height={hero.image.height}
+          loading="eager"
+          decoding="async"
+        />
+      ) : (
+        <div class="hero__technical">
+          <span class="hero__mark">FM</span>
+          <span class="hero__line hero__line--one"></span>
+          <span class="hero__line hero__line--two"></span>
+          <span class="hero__line hero__line--three"></span>
+          <span class="hero__plate hero__plate--one"></span>
+          <span class="hero__plate hero__plate--two"></span>
+        </div>
+      )
+    }
   </div>
 
   <div class="hero__inner">
@@ -50,7 +71,7 @@ const { hero } = Astro.props;
   .hero {
     position: relative;
     isolation: isolate;
-    min-height: 68svh;
+    min-height: 70svh;
     overflow: hidden;
     border-bottom: 1px solid var(--color-line);
     background: var(--color-hero-bg);
@@ -64,13 +85,13 @@ const { hero } = Astro.props;
       linear-gradient(
         90deg,
         color-mix(in srgb, var(--color-bg) 97%, transparent) 0%,
-        color-mix(in srgb, var(--color-bg) 90%, transparent) 42%,
-        color-mix(in srgb, var(--color-bg) 18%, transparent) 78%
+        color-mix(in srgb, var(--color-bg) 90%, transparent) 43%,
+        color-mix(in srgb, var(--color-bg) 28%, transparent) 78%
       ),
       linear-gradient(
         180deg,
-        color-mix(in srgb, var(--color-bg) 16%, transparent) 0%,
-        color-mix(in srgb, var(--color-bg) 70%, transparent) 100%
+        color-mix(in srgb, var(--color-bg) 12%, transparent) 0%,
+        color-mix(in srgb, var(--color-bg) 82%, transparent) 100%
       );
     content: "";
   }
@@ -88,17 +109,113 @@ const { hero } = Astro.props;
     object-position: center;
   }
 
+  .hero__technical {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(58vw, 820px);
+    overflow: hidden;
+    background:
+      linear-gradient(120deg, transparent 0 38%, rgba(47, 96, 112, 0.08) 38% 39%, transparent 39%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(47, 96, 112, 0.12));
+  }
+
+  .hero__technical::before,
+  .hero__technical::after {
+    position: absolute;
+    border: 1px solid rgba(47, 96, 112, 0.18);
+    content: "";
+  }
+
+  .hero__technical::before {
+    right: clamp(2rem, 8vw, 7rem);
+    bottom: 14%;
+    width: min(33vw, 430px);
+    aspect-ratio: 1.75;
+    border-radius: var(--radius);
+    background:
+      linear-gradient(90deg, rgba(198, 90, 46, 0.22), transparent 34%),
+      rgba(255, 255, 255, 0.22);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .hero__technical::after {
+    right: min(8vw, 6rem);
+    top: 18%;
+    width: min(24vw, 310px);
+    aspect-ratio: 1;
+    transform: rotate(8deg);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, transparent 0 48%, rgba(23, 27, 31, 0.16) 49% 51%, transparent 52%);
+  }
+
+  .hero__mark {
+    position: absolute;
+    right: clamp(1.5rem, 6vw, 5rem);
+    bottom: clamp(2rem, 9vw, 6rem);
+    color: rgba(23, 27, 31, 0.1);
+    font-size: clamp(6rem, 18vw, 16rem);
+    font-weight: 900;
+    letter-spacing: 0;
+    line-height: 0.8;
+  }
+
+  .hero__line,
+  .hero__plate {
+    position: absolute;
+    display: block;
+    background: rgba(47, 96, 112, 0.2);
+  }
+
+  .hero__line {
+    right: 9%;
+    width: min(36vw, 520px);
+    height: 1px;
+  }
+
+  .hero__line--one {
+    top: 28%;
+  }
+
+  .hero__line--two {
+    top: 46%;
+    width: min(28vw, 420px);
+  }
+
+  .hero__line--three {
+    top: 64%;
+    width: min(42vw, 560px);
+  }
+
+  .hero__plate {
+    right: min(18vw, 15rem);
+    width: min(12vw, 140px);
+    height: min(11vw, 120px);
+    border: 1px solid rgba(198, 90, 46, 0.24);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.34);
+  }
+
+  .hero__plate--one {
+    top: 23%;
+  }
+
+  .hero__plate--two {
+    right: min(9vw, 6rem);
+    bottom: 22%;
+  }
+
   .hero__inner {
     display: grid;
     align-items: center;
     width: min(100%, var(--container));
-    min-height: 68svh;
+    min-height: 70svh;
     margin: 0 auto;
-    padding: 5.25rem 1.25rem 4.6rem;
+    padding: 5.5rem 1.25rem 4.8rem;
   }
 
   .hero__content {
-    width: min(100%, 660px);
+    width: min(100%, 700px);
+    min-width: 0;
   }
 
   .hero__eyebrow {
@@ -112,19 +229,19 @@ const { hero } = Astro.props;
   }
 
   h1 {
-    max-width: 11ch;
+    max-width: 12ch;
     margin: 0;
-    font-size: 4.6rem;
+    font-size: 4.35rem;
     font-weight: 820;
     letter-spacing: 0;
-    line-height: 0.96;
+    line-height: 0.98;
   }
 
   .hero__lead {
     max-width: 620px;
     margin: 1.35rem 0 0;
     color: var(--color-text-soft);
-    font-size: 1.16rem;
+    font-size: 1.12rem;
   }
 
   .hero__actions {
@@ -163,6 +280,11 @@ const { hero } = Astro.props;
   }
 
   @media (max-width: 900px) {
+    .hero__technical {
+      width: 100%;
+      opacity: 0.58;
+    }
+
     .hero::after {
       background:
         linear-gradient(
@@ -186,37 +308,67 @@ const { hero } = Astro.props;
   @media (max-width: 620px) {
     .hero,
     .hero__inner {
-      min-height: 64svh;
+      min-height: 66svh;
     }
 
     .hero__inner {
-      padding: 3.65rem 1rem 3.3rem;
+      padding: 3.8rem 1rem 3.45rem;
+    }
+
+    .hero__content {
+      width: 100%;
+      max-width: calc(100vw - 3rem);
     }
 
     .hero__visual img {
       object-position: 63% center;
     }
 
+    .hero__technical {
+      opacity: 0.42;
+    }
+
     h1 {
-      max-width: 10ch;
-      font-size: 2.55rem;
+      max-width: 100%;
+      font-size: 2.3rem;
       line-height: 1.02;
+      overflow-wrap: anywhere;
     }
 
     .hero__lead {
+      max-width: calc(100% - 0.25rem);
       font-size: 1rem;
+      overflow-wrap: anywhere;
     }
 
     .hero__actions {
       align-items: stretch;
       flex-direction: column;
-      max-width: 21rem;
+      width: 100%;
+      max-width: min(21rem, calc(100% - 0.25rem));
+    }
+
+    .hero__actions .button {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      white-space: normal;
     }
 
     .hero__stats {
       grid-template-columns: 1fr;
       gap: 0.8rem;
       margin-top: 1.8rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .hero__content {
+      max-width: 17.5rem;
+    }
+
+    h1 {
+      font-size: 2.05rem;
     }
   }
 </style>
